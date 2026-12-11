@@ -11,4 +11,5 @@
     stateVersion = {{ promptStringOnce . "stateVersion" "Nix State Version" | quote }}
 {{- else }}
     stateVersion = ""
-{{- end -}}
+{{- end }}
+    vscodeZoomLevel = {{ promptStringOnce . "vscodeZoomLevel" "Zoom Level of VScode" | quote }}

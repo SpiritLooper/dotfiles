@@ -1,5 +1,5 @@
 # cat replacement
-alias cat='bat --decorations=never --paging=never'
+alias cat='bat -p'
 
 # LS replacement
 alias ls='lsd'
@@ -18,6 +18,12 @@ alias ip='ip -c'
 
 # TTY Clock
 alias clock='tty-clock -sxcbD -d 0.99s'
+
+# bat help color
+alias bathelp='bat --plain --language=help'
+help() {
+    "$@" --help 2>&1 | bathelp
+}
 
 # Git diff avec bat
 batdiff() {

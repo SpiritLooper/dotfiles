@@ -1,9 +1,9 @@
 # Utiliser bat pour afficher les pages de manuel
-export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-export MANROFFOPT="-c"
+export MANPAGER="bat -plman"
 
 # Pager par défaut
-export PAGER="bat"
+export PAGER="bat --style=-grid,-header-filename,-numbers"
+export DELTA_PAGER="less -R"
 
 # Type de terminal
 export TERM="xterm-256color"
