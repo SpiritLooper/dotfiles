@@ -1,8 +1,14 @@
 {{- if eq .chezmoi.os "darwin" -}}
-# Keybindings: Home → début de ligne, End → fin de ligne (macOS)
 bindkey "^[[H" beginning-of-line
 bindkey "^[[F" end-of-line
 
-# Option+Suppr → supprimer le mot à droite
-bindkey "^[[3;3~" delete-word
+for km in emacs viins vicmd; do
+    bindkey -M "$km" "^[b" backward-word
+    bindkey -M "$km" "^[f" forward-word
+    bindkey -M "$km" "^[[1;3D" backward-word
+    bindkey -M "$km" "^[[1;3C" forward-word
+    bindkey -M "$km" "^[^?" backward-kill-word
+    bindkey -M "$km" "^[d" kill-word
+    bindkey -M "$km" "^[[3;3~" delete-word
+done
 {{- end -}}
