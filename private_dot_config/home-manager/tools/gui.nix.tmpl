@@ -8,8 +8,16 @@ let
   {{-   else if eq .chezmoi.osRelease.id "fedora" -}}
   pkgsUnstable = import <nixpkgs> {};
   {{- end }}
+  pods = import ./airpods.nix {
+    inherit pkgs;
+    version = "1.0.12";
+  };
 in
 {
+  imports = [
+    pods.homeManagerModule
+  ];
+
   home.packages = with pkgs; [
 {{-   if eq .chezmoi.osRelease.id "nixos" }}
     firefox
@@ -21,6 +29,17 @@ in
 {{- end }}
     pkgsUnstable.vscodium
   ];
+
+  services.pods = {
+    enable = true;
+    package = pods.package;
+    gnomeExtension.enable = true;
+  };
+
+  xdg.configFile."systemd/user/podsd.service.d/10-no-tray.conf".text = ''
+    [Service]
+    Environment=PODS_TRAY=0
+  '';
 }
 {{   end -}}
 {{ end -}}
