@@ -7,7 +7,7 @@ function upgrade-os --description "Update packages and upgrade {{ .chezmoi.osRel
         echo "Please reboot to apply new package versions"
 {{  else if eq .chezmoi.osRelease.id "fedora" -}}
     rpm-ostree upgrade &&
-        flatpak update && flatpak --user update &&
+        flatpak update --assumeyes && flatpak --user update --assumeyes &&
         nix-channel --update && home-manager switch &&
         fwupdmgr refresh --force &&
         fwupdmgr get-updates &&
